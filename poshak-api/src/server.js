@@ -1,9 +1,13 @@
-require("dotenv").config();
+import express from "express";
+import config from "./config/config.js";
+import connectDB from "./config/database.js";
 
-const app = require("./app");
+const app = express();
+// Test route
+app.get("/", (req, res) => {
+  res.send("Backend API is running!");
+});
 
-const PORT = process.env.PORT || 5000;
-
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+app.listen(config.port, () => {
+  console.log(`Server running on port ${config.port}`);
 });
