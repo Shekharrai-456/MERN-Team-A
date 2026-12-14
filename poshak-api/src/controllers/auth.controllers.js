@@ -1,0 +1,29 @@
+import authServices from "../services/auth.services.js";
+import jwt from "../utils/jwt.js";
+
+
+const login=async (req,res)=>{
+    try {
+        const data= await authServices.login(req.body);
+        console.log(data)
+        const token=jwt.generateToken(data);
+        res.cookie("authToken",{
+            maxAge:24*60*60*1000, // just for one day
+        });
+        res.json({...data,token});
+    } catch (error) {
+        res.status(error.statuscode || 400).json({ message: error.message });
+    }
+}
+
+const register =async (req,res)=>{
+    try{
+        const data=await authServices.register(req.body);
+        const token = jwt.generateToken(data);
+        res.json({...data,token});
+    }catch (error){
+        res.status(400).json({message:error.message});
+    }
+}
+
+export default {login,register};

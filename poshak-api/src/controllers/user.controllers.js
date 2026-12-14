@@ -1,0 +1,39 @@
+import userServices from "../services/user.services.js";
+
+const getUsers = async (req, res) => {
+  const users = await userServices.getUsers();
+  res.json(users);
+};
+
+const getUserByID = async (req, res) => {
+  const id = req.params.userId;
+  const user = await userServices.getUsersByID(id);
+
+  if (!user) {
+    return res.send("User not found.");
+  }
+  res.json(user);
+};
+
+const getAuthUser = async (req, res) => {
+  const user = await userServices.getUsersByID(req.user._id);
+
+  if (!user) {
+    return res.send("User not Found");
+  }
+  res.json(user);
+};
+
+const createUser = async (req, res) => {
+  try {
+    const createdUser = await userServices.createUser(req.body);
+
+    res.json(createdUser);
+  } catch (error) {
+    res.status(400).json(error.message);
+  }
+};
+
+export default{
+    createUser,getAuthUser,getUserByID,getUsers
+}

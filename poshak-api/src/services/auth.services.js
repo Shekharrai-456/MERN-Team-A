@@ -1,0 +1,58 @@
+import User from "../models/User.js";
+import bcrypt from "bcrypt";
+
+const login = async (input) => {
+  const user = await User.findOne({
+    $or: [
+      {
+        email: input?.email,
+      },
+      {
+        phone: input?.phone,
+      },
+    ],
+  });
+  if (!user) {
+    throw {
+      statusCode: 403,
+      message: "User not Found",
+    };
+  }
+
+  if (!user.isActive) {
+    throw {
+      statusCode: 403,
+
+      message: "User is disabled",
+    };
+  }
+  const isPasswordMatch = await bcrypt.compare(input.password, user.password);
+  if (!isPasswordMatch) {
+    throw {
+      message: "Password didnot match",
+    };
+  }
+  return {
+    _id: user._id,
+    name: user.name,
+    email: user.email,
+    address: user.address,
+    roles: user.roles,
+    phone: user.phone,
+    isActive: user.isActive,
+  };
+};
+
+const register = async (input) => {
+  const hashedPassword = await bcrypt.hash(input.password, 10);
+  return User.create({
+    name: input.name,
+    email: input.email,
+    password: hashedPassword,
+    address: input.address,
+    phone: input.phone,
+  });
+};
+
+
+export default {login,register}
