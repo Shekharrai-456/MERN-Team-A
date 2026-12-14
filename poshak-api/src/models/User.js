@@ -1,4 +1,6 @@
 import mongoose from "mongoose";
+import { ROLE_ADMIN, ROLE_CUSTOMER, ROLE_SELLER } from "../constants/roles.js";
+import { emailRegex } from "../constants/regex.js";
 
 const userSchema = new mongoose.Schema({
   name: {
@@ -14,6 +16,12 @@ const userSchema = new mongoose.Schema({
     maxLength: 100,
     unique: [true, "Email already exists."],
     lowercase: true,
+    validate:{
+      validator:(value)=>{
+        return emailRegex.test(value);
+      },
+      message:"Invalid email address",
+    },
   },
   password: {
     type: String,
@@ -21,7 +29,8 @@ const userSchema = new mongoose.Schema({
   },
   roles: {
     type: [String],
-    default: ["Customer"],
+    default: [ROLE_CUSTOMER],
+    enum:[ROLE_ADMIN,ROLE_SELLER,ROLE_CUSTOMER],
   },
   phone: {
     type: String,
