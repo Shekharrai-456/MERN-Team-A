@@ -1,4 +1,5 @@
 import userServices from "../services/user.services.js";
+import jwt from "../utils/jwt.js";
 
 const getUsers = async (req, res) => {
   const users = await userServices.getUsers();
@@ -6,7 +7,8 @@ const getUsers = async (req, res) => {
 };
 
 const getUserByID = async (req, res) => {
-  const id = req.params.userId;
+  const id = req.params.userID;
+
   const user = await userServices.getUsersByID(id);
 
   if (!user) {
@@ -27,13 +29,17 @@ const getAuthUser = async (req, res) => {
 const createUser = async (req, res) => {
   try {
     const createdUser = await userServices.createUser(req.body);
+    const token= jwt.generateToken(createUser);
 
-    res.json(createdUser);
+    res.json({...createdUser},token);
   } catch (error) {
     res.status(400).json(error.message);
   }
 };
 
-export default{
-    createUser,getAuthUser,getUserByID,getUsers
-}
+export default {
+  createUser,
+  getAuthUser,
+  getUserByID,
+  getUsers,
+};

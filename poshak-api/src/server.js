@@ -2,6 +2,8 @@ import express from "express";
 import config from "./config/config.js";
 import connectDB from "./config/database.js";
 import authRoutes from "./routes/auth.routes.js";
+import userRoutes from "./routes/user.routes.js";
+
 
 
 const app = express();
@@ -13,6 +15,7 @@ app.get("/", (req, res) => {
 });
 
 //route prefix
+app.use("/api/user",userRoutes)
 app.use("/api/auth",authRoutes)
 
 app.listen(config.port, () => {
