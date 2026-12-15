@@ -1,6 +1,5 @@
 import bcrypt from "bcrypt";
-import User from "../models/User";
-
+import User from "../models/User.js";
 
 const getUsers = async () => {
   const users = await User.find();
@@ -9,7 +8,9 @@ const getUsers = async () => {
 
 const getUsersByID = async (id) => {
   const user = await User.findById(id);
-
+  if (!user) {
+    return null;
+  }
   return {
     _id: user._id,
     name: user.name,
@@ -23,13 +24,13 @@ const getUsersByID = async (id) => {
 };
 
 const createUser = async (data) => {
-  const hashedPassword = await bcrypt.hash(data.password, 10);
+  const { password, ...otherData } = data;
+  const hashedPassword = await bcrypt.hash(password, 10);
 
   return await User.create({
-    ...data,
-    hashedPassword,
+    ...otherData,
+    password: hashedPassword,
   });
 };
 
-
-export default{getUsers,getUsersByID,createUser}
+export default { getUsers, getUsersByID, createUser };
