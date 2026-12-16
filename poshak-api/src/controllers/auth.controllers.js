@@ -7,7 +7,7 @@ const login=async (req,res)=>{
         const data= await authServices.login(req.body);
         console.log(data)
         const token=jwt.generateToken(data);
-        res.cookie("authToken",{
+        res.cookie("authToken",token,{
             maxAge:24*60*60*1000, // just for one day
         });
         res.json({...data,token});
