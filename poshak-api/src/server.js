@@ -2,11 +2,22 @@ import express from "express";
 import config from "./config/config.js";
 import connectDB from "./config/database.js";
 import authRoutes from "./routes/auth.routes.js";
+import cloudinaryConfig from "./config/cloudinary.js";
+import multer from "multer";
+import userRoutes from "./routes/user.routes.js"
 
 
 const app = express();
 app.use(express.json());
 connectDB();
+cloudinaryConfig();
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 3 * 1024 * 1024, // 3 MB
+  }
+}
+);
 // Test route
 app.get("/", (req, res) => {
   res.send("Backend API is running!");
@@ -14,6 +25,7 @@ app.get("/", (req, res) => {
 
 //route prefix
 app.use("/api/auth",authRoutes)
+app.use("/api/user", upload.single("image"), userRoutes);
 
 app.listen(config.port, () => {
   console.log(`Server running on port ${config.port}`);
