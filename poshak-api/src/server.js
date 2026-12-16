@@ -5,7 +5,6 @@ import authRoutes from "./routes/auth.routes.js";
 import cloudinaryConfig from "./config/cloudinary.js";
 import multer from "multer";
 import userRoutes from "./routes/user.routes.js"
-import userRoutes from "./routes/user.routes.js";
 
 
 
@@ -28,7 +27,7 @@ app.get("/", (req, res) => {
 //route prefix
 app.use("/api/user",userRoutes)
 app.use("/api/auth",authRoutes)
-app.use("/api/user", upload.single("image"), userRoutes);
+app.use("/api/user", upload.single("avatar"), userRoutes);
 
 app.listen(config.port, () => {
   console.log(`Server running on port ${config.port}`);

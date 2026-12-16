@@ -45,14 +45,15 @@ const login = async (input) => {
 
 const register = async (input) => {
   const hashedPassword = await bcrypt.hash(input.password, 10);
-  return User.create({
+  const user = await User.create({
     name: input.name,
     email: input.email,
     password: hashedPassword,
     address: input.address,
     phone: input.phone,
+    // profileImageUrl: input.profileImageUrl,
   });
+  return user.toObject();
 };
 
-
-export default {login,register}
+export default { login, register };

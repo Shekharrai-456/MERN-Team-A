@@ -28,8 +28,16 @@ const getAuthUser = async (req, res) => {
 
 const createUser = async (req, res) => {
   try {
+    // let avatar=null;
+    //         if(req.file){
+    //             const uploadedFiles= await uploadFiles([req.file])
+    //             avatar={
+    //                 url:uploadFiles[0].secure_url,
+    //                 public_id:uploadedFiles[0].public_id,
+    //             };
+    //         }
     const createdUser = await userServices.createUser(req.body);
-    const token= jwt.generateToken(createUser);
+    const token= jwt.generateToken(createdUser);
 
     res.json({...createdUser},token);
   } catch (error) {
