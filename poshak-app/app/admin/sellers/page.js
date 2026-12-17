@@ -1,8 +1,8 @@
 export default function AdminSellersPage() {
   return (
-    <main>
+    <section>
       <h1>Sellers</h1>
       <p>Coming soon</p>
-    </main>
+    </section>
   );
 }
