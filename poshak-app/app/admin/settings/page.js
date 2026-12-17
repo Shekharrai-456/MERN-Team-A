@@ -1,8 +1,8 @@
 export default function AdminSettingsPage() {
   return (
-    <main>
+    <section>
       <h1>Settings</h1>
       <p>Coming soon</p>
-    </main>
+    </section>
   );
 }

@@ -1,8 +1,8 @@
 export default function AdminOrdersPage() {
   return (
-    <main>
+    <section>
       <h1>Orders</h1>
       <p>Coming soon</p>
-    </main>
+    </section>
   );
 }
