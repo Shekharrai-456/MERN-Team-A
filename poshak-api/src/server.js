@@ -27,7 +27,7 @@ app.get("/", (req, res) => {
 //route prefix
 app.use("/api/user",userRoutes)
 app.use("/api/auth",authRoutes)
-app.use("/api/user", upload.single("image"), userRoutes);
+app.use("/api/user", upload.single("avatar"), userRoutes);
 app.use("/api/categories", categoryRoutes);
 
 app.listen(config.port, () => {

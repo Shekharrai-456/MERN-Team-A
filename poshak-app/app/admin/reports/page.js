@@ -1,8 +1,8 @@
 export default function AdminReportsPage() {
   return (
-    <main>
+    <section>
       <h1>Reports</h1>
       <p>Coming soon</p>
-    </main>
+    </section>
   );
 }

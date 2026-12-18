@@ -1,7 +1,7 @@
 import jwt from "../utils/jwt.js";
 
  const auth= (req,res,next)=>{
-    console.log(req.headers.cookie);
+    // console.log(req.headers.cookie);
     const data=req.headers.cookie;
    let token= data?.split("=")[1];
 

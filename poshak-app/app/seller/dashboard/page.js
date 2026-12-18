@@ -1,8 +1,8 @@
 export default function SellerDashboardPage() {
   return (
-    <main>
+    <section>
       <h1>Dashboard</h1>
       <p>Coming soon</p>
-    </main>
+    </section>
   );
 }
