@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useAuth } from "../../context/AuthContext";
+import { apiRequest } from "../../services/api";
 
 export default function Navbar() {
   const router = useRouter();
@@ -33,6 +34,7 @@ export default function Navbar() {
   };
 
   const handleLogout = () => {
+    apiRequest("/auth/logout", { method: "POST" }).catch(() => {});
     logout();
     setMenuOpen(false);
     setMobileOpen(false);

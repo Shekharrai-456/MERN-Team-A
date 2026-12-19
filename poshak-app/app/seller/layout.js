@@ -1,18 +1,34 @@
 "use client";
 
-import { useState } from "react";
-import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 import DashboardTopbar from "../../components/layout/DashboardTopbar";
 import SellerSidebar from "../../components/layout/SellerSidebar";
 
-// TODO: role guard using AuthContext (context/AuthContext.js) once login is ready
 export default function SellerLayout({ children }) {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, loading } = useAuth();
+
+  useEffect(() => {
+    if (
+      !pathname.startsWith("/seller/register") &&
+      !loading &&
+      (!user || user.role !== "seller")
+    ) {
+      router.replace("/login");
+    }
+  }, [loading, pathname, router, user]);
 
   if (pathname.startsWith("/seller/register")) {
     return children;
   }
+
+  if (!loading && (!user || user.role !== "seller")) return null;
+
+  if (loading) return null;
 
   const closeSidebar = () => setIsOpen(false);
 

@@ -14,9 +14,9 @@ const login = async (req, res) => {
     res.cookie("authToken", token, {
       maxAge: 24 * 60 * 60 * 1000, // just for one day
     });
-    res.json({ ...data, token });
+    res.json({ token, user: data, ...data });
   } catch (error) {
-    res.status(error.statuscode || 400).json({ message: error.message });
+    res.status(error.statusCode || 400).json({ message: error.message });
   }
 };
 
@@ -32,7 +32,7 @@ const register = async (req, res) => {
       email: data.email,
       roles: data.roles,
     });
-    res.json({ ...data, token });
+    res.json({ token, user: data, ...data });
   } catch (error) {
     res.status(400).json({ message: error.message });
   }

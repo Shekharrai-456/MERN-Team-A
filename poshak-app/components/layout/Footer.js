@@ -82,7 +82,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-[#5A3E2B] py-4 text-center text-xs text-[#D7C4B5]">
-        © {new Date().getFullYear()} Poshak. All rights reserved.
+        © 2026 Poshak. All rights reserved.
       </div>
     </footer>
   );

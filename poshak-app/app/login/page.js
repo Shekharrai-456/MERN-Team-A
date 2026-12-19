@@ -3,13 +3,35 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { apiRequest } from "@/services/api";
+import { useAuth } from "@/context/AuthContext";
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const router = useRouter();
+  const { login } = useAuth();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert("Login UI is working!");
+    setError("");
+    setSubmitting(true);
+    try {
+      const data = await apiRequest("/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ email, password }),
+      });
+      login(data.user || data, data.token);
+      router.push("/");
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -36,6 +58,8 @@ export default function LoginPage() {
             type="email"
             id="email"
             name="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
             placeholder="purnima@example.com"
             required
             className="px-3 py-2.5 text-sm text-slate-900 rounded-md bg-white w-full outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-primary dark:text-slate-50 dark:bg-neutral-800 dark:outline-neutral-700"
@@ -52,6 +76,8 @@ export default function LoginPage() {
               type={showPassword ? "text" : "password"}
               id="password"
               name="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
               placeholder="Enter your password"
               required
               className="px-3 py-2.5 pr-16 text-sm text-slate-900 rounded-md bg-white w-full outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-primary dark:text-slate-50 dark:bg-neutral-800 dark:outline-neutral-700"
@@ -90,15 +116,20 @@ export default function LoginPage() {
 
         </div>
 
+        {error && (
+          <p role="alert" className="text-sm text-red-700">{error}</p>
+        )}
+
         <button
           type="submit"
+          disabled={submitting}
           className="flex items-center justify-center gap-2 w-full py-2.5 px-3.5 text-sm rounded-md font-semibold cursor-pointer tracking-wide text-white border border-primary bg-primary hover:opacity-90 transition-all"
         >
-          Sign in
+          {submitting ? "Signing in..." : "Sign in"}
         </button>
 
         <div className="text-slate-900 text-sm text-center dark:text-slate-50">
-          Don't have an account?{" "}
+          Don&apos;t have an account?{" "}
           <Link
             href="/register"
             className="text-primary hover:underline ml-1 font-medium"

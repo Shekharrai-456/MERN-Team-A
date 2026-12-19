@@ -18,7 +18,7 @@ const getUserByID = async (req, res) => {
 };
 
 const getAuthUser = async (req, res) => {
-  const user = await userServices.getUsersByID(req.user._id);
+  const user = await userServices.getUsersByID(req.user.id);
 
   if (!user) {
     return res.send("User not Found");

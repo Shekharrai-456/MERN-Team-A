@@ -3,14 +3,54 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { apiRequest } from "@/services/api";
+import { useAuth } from "@/context/AuthContext";
 
 
 export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const router = useRouter();
+  const { login } = useAuth();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert("Registration UI is working!");
+    setError("");
+    setSubmitting(true);
+    const form = new FormData(e.currentTarget);
+    const password = form.get("password");
+    const confirmPassword = form.get("confirmPassword");
+
+    if (password !== confirmPassword) {
+      setError("Passwords do not match.");
+      setSubmitting(false);
+      return;
+    }
+
+    try {
+      const data = await apiRequest("/auth/register", {
+        method: "POST",
+        body: JSON.stringify({
+          name: form.get("name"),
+          email: form.get("email"),
+          phone: form.get("phone"),
+          password,
+          address: {
+            city: form.get("city"),
+            province: form.get("province"),
+            country: "Nepal",
+          },
+        }),
+      });
+      login(data.user || data, data.token);
+      router.push("/");
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -98,6 +138,21 @@ export default function RegisterPage() {
             </div>
 
             <div>
+              <label htmlFor="confirmPassword" className="mb-2 text-slate-900 font-medium text-sm inline-block">
+                Confirm Password
+              </label>
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="Confirm your password"
+                minLength={6}
+                required
+                className="px-3 py-2.5 text-sm text-slate-900 rounded-md bg-white w-full outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-primary"
+              />
+            </div>
+
+            <div>
               <label htmlFor="city" className="mb-2 text-slate-900 font-medium text-sm inline-block">
                 Address (City)
               </label>
@@ -144,12 +199,17 @@ export default function RegisterPage() {
 
           </div>
 
+          {error && (
+            <p role="alert" className="mt-5 text-sm text-red-700">{error}</p>
+          )}
+
           <div className="mt-6">
             <button
               type="submit"
+              disabled={submitting}
               className="flex items-center justify-center py-2.5 px-3.5 text-sm rounded-md font-semibold cursor-pointer tracking-wide text-white border border-primary bg-primary hover:opacity-90 transition-all w-full mb-4"
             >
-              Create an account
+              {submitting ? "Creating account..." : "Create an account"}
             </button>
 
             <div className="text-slate-900 text-sm text-center">

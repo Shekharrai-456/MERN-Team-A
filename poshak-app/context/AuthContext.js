@@ -1,8 +1,19 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+import { apiRequest } from "../services/api";
 
 const AuthContext = createContext(null);
+
+function normalizeUser(user) {
+  if (!user) return null;
+  const roles = Array.isArray(user.roles)
+    ? user.roles
+    : user.role
+      ? [user.role]
+      : [];
+  return { ...user, roles, role: roles[0] || "customer" };
+}
 
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => {
@@ -24,12 +35,36 @@ export function AuthProvider({ children }) {
       return null;
     }
   });
+  const [loading, setLoading] = useState(() => Boolean(
+    typeof window !== "undefined" && localStorage.getItem("poshak_token"),
+  ));
+
+  useEffect(() => {
+    if (!token) {
+      return;
+    }
+
+    apiRequest("/auth/me")
+      .then((nextUser) => {
+        const normalizedUser = normalizeUser(nextUser);
+        setUser(normalizedUser);
+        localStorage.setItem("poshak_user", JSON.stringify(normalizedUser));
+      })
+      .catch(() => {
+        setUser(null);
+        setToken(null);
+        localStorage.removeItem("poshak_token");
+        localStorage.removeItem("poshak_user");
+      })
+      .finally(() => setLoading(false));
+  }, [token]);
 
   const login = (newUser, newToken) => {
-    setUser(newUser);
+    const normalizedUser = normalizeUser(newUser);
+    setUser(normalizedUser);
     setToken(newToken);
     localStorage.setItem("poshak_token", newToken);
-    localStorage.setItem("poshak_user", JSON.stringify(newUser));
+    localStorage.setItem("poshak_user", JSON.stringify(normalizedUser));
   };
 
   const logout = () => {
@@ -41,7 +76,7 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, token, loading: false, login, logout }}
+      value={{ user, token, loading, login, logout }}
     >
       {children}
     </AuthContext.Provider>

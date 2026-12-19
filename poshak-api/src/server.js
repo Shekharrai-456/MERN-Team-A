@@ -1,4 +1,5 @@
 import express from "express";
+import cors from "cors";
 import config from "./config/config.js";
 import connectDB from "./config/database.js";
 import authRoutes from "./routes/auth.routes.js";
@@ -9,6 +10,10 @@ import categoryRoutes from "./routes/category.routes.js";
 
 
 const app = express();
+app.use(cors({
+  origin: process.env.CLIENT_URL || "http://localhost:3000",
+  credentials: true,
+}));
 app.use(express.json());
 connectDB();
 cloudinaryConfig();
@@ -22,6 +27,9 @@ const upload = multer({
 // Test route
 app.get("/", (req, res) => {
   res.send("Backend API is running!");
+});
+app.get("/api/health", (req, res) => {
+  res.status(200).json({ status: "OK" });
 });
 
 //route prefix

@@ -53,7 +53,9 @@ const register = async (input) => {
     phone: input.phone,
     // profileImageUrl: input.profileImageUrl,
   });
-  return user.toObject();
+  const registeredUser = user.toObject();
+  delete registeredUser.password;
+  return registeredUser;
 };
 
 export default { login, register };
