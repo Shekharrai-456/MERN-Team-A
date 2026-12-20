@@ -1,8 +1,8 @@
 export default function SellerEarningsPage() {
   return (
-    <main>
+    <section>
       <h1>Earnings</h1>
       <p>Coming soon</p>
-    </main>
+    </section>
   );
 }

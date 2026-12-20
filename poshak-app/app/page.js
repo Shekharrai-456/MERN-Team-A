@@ -1,4 +1,5 @@
 import { Button, Card, Input } from "@/components/ui";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -8,9 +9,10 @@ export default function Home() {
           <a aria-label="Poshak home" className="font-semibold tracking-[0.12em]" href="#">
             POSHAK
           </a>
-          <span className="text-xs font-medium uppercase text-muted">
-            UI kit / 01
-          </span>
+
+          <Link href="/login">
+  <Button>Login</Button>
+</Link>  
         </header>
 
         <section className="grid gap-3 border-b border-border py-12 sm:py-16">
