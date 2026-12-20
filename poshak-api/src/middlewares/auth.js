@@ -13,7 +13,7 @@ try{
     const verifyToken= jwt.verifyToken(token);
     req.user=verifyToken;
 }catch(error){
-res.status(400).json({message:"Invalid Token"});
+return res.status(401).json({message:"Invalid Token"});
 }
 next();
  }
