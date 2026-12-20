@@ -7,6 +7,7 @@ import cloudinaryConfig from "./config/cloudinary.js";
 import multer from "multer";
 import userRoutes from "./routes/user.routes.js"
 import categoryRoutes from "./routes/category.routes.js";
+import productRoutes from "./route/product.routes.js";
 
 
 const app = express();
@@ -37,6 +38,7 @@ app.use("/api/user",userRoutes)
 app.use("/api/auth",authRoutes)
 app.use("/api/user", upload.single("avatar"), userRoutes);
 app.use("/api/categories", categoryRoutes);
+app.use("/api/products",upload.array("images",5),productRoutes);
 
 app.listen(config.port, () => {
   console.log(`Server running on port ${config.port}`);
