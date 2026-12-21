@@ -1,13 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 import DashboardTopbar from "../../components/layout/DashboardTopbar";
 import AdminSidebar from "../../components/layout/AdminSidebar";
 
-// TODO: role guard using AuthContext (context/AuthContext.js) once login is ready
 export default function AdminLayout({ children }) {
   const [isOpen, setIsOpen] = useState(false);
+  const router = useRouter();
+  const { user, loading } = useAuth();
   const closeSidebar = () => setIsOpen(false);
+
+  useEffect(() => {
+    if (!loading && (!user || user.role !== "admin")) {
+      router.replace("/login");
+    }
+  }, [loading, router, user]);
+
+  if (!loading && (!user || user.role !== "admin")) return null;
+
+  if (loading) return null;
 
   return (
     <div className="min-h-screen bg-[#F7F1EA]">

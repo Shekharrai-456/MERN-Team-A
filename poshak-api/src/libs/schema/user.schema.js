@@ -4,7 +4,7 @@ import {
   ROLE_CUSTOMER,
   ROLE_SELLER,
 } from "../../constants/roles.js";
-import { emailRegex, passwordRegex } from "../../constants/regex.js";
+import { emailRegex } from "../../constants/regex.js";
 const addressSchema = z.object(
   {
     city: z.string({ error: "City is required" }).trim(),
@@ -37,13 +37,9 @@ const userSchema = z.object({
     .check(
       z.minLength(6, { error: "Minimum of 6 length is required" }),
       z.maxLength(100),
-      z.regex(passwordRegex, {
-        error:
-          "Password must contain one uppercase, one lowercase, one special character, one number and minimum of length 6",
-      }),
     ),
 
-  roles: z.array(z.enum([ROLE_CUSTOMER, ROLE_ADMIN, ROLE_SELLER])).optional(),
+  roles: z.array(z.enum([ROLE_CUSTOMER, ROLE_SELLER,ROLE_ADMIN])).optional(),
   phone: z.string({ error: "Phone number is required." }).trim(),
   address: addressSchema,
   isActive: z.boolean().optional(),
