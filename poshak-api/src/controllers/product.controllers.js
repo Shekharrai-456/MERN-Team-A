@@ -1,0 +1,42 @@
+import productServices from "../services/product.services.js";
+
+const getProducts = async (req, res) => {
+  try {
+    const products = await productServices.getProducts(req.query);
+    res.status(200).json(
+      products.map((product) => ({
+        _id: product._id,
+        name: product.name,
+        brand: product.brand,
+        category: product.category,
+        basePrice: product.basePrice,
+        imageUrls: product.imageUrls,
+        createdAt: product.createdAt,
+        stock: product.stock,
+        createdBy: product.createdBy,
+      })),
+    );
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+const createProduct = async (req, res) => {
+  const userId = req.user?._id ?? req.user?.id;
+  if (!userId) {
+    return res.status(401).json({ message: "Authenticated user ID is missing" });
+  }
+
+  try {
+    const createdProduct = await productServices.createProduct(
+      req.body,
+      req.files,
+      userId,
+    );
+    res.status(200).json(createdProduct);
+  } catch (error) {
+    res.status(400).json(error.message);
+  }
+};
+
+export default { getProducts, createProduct };

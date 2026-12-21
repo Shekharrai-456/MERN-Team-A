@@ -4,7 +4,7 @@ import {
   BLOCKED,
   INACTIVE,
   OUT_OF_STOCK,
-} from "../constants/productStatus";
+} from "../constants/productStatus.js";
 
 const productSchema = new mongoose.Schema({
   name: {
@@ -32,7 +32,7 @@ const productSchema = new mongoose.Schema({
     default: 1,
     min: 0,
   },
-  description: string,
+  description: String,
   imageUrls: [String],
   createdBy: {
     type: mongoose.Schema.Types.ObjectId,
@@ -47,7 +47,7 @@ const productSchema = new mongoose.Schema({
   categoryId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Category",
-    required: true,
+    // required: true,
   },
   variants: [
     {

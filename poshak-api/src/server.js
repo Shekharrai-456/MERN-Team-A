@@ -7,7 +7,7 @@ import cloudinaryConfig from "./config/cloudinary.js";
 import multer from "multer";
 import userRoutes from "./routes/user.routes.js"
 import categoryRoutes from "./routes/category.routes.js";
-import productRoutes from "./route/product.routes.js";
+import productRoutes from "./routes/product.routes.js";
 
 
 const app = express();
