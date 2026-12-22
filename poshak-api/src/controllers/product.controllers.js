@@ -22,7 +22,7 @@ const getProducts = async (req, res) => {
 };
 
 const createProduct = async (req, res) => {
-  const userId = req.user?._id ?? req.user?.id;
+  const userId = req.user?._id ;
   if (!userId) {
     return res.status(401).json({ message: "Authenticated user ID is missing" });
   }

@@ -6,7 +6,7 @@ const uploadFiles = async (files) => {
       cloudinary.uploader
         .upload_stream(
           {
-            folder: "mern-learning",
+            folder: "poshak-marketplace",
             allowed_formats: ["jpg", "png", "mp4", "webp"],
           },
           (error, data) => {
