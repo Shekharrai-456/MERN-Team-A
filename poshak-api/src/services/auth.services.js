@@ -51,6 +51,7 @@ const register = async (input) => {
     password: hashedPassword,
     address: input.address,
     phone: input.phone,
+    roles:input.roles,
     // profileImageUrl: input.profileImageUrl,
   });
   const registeredUser = user.toObject();

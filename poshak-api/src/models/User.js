@@ -16,11 +16,11 @@ const userSchema = new mongoose.Schema({
     maxLength: 100,
     unique: [true, "Email already exists."],
     lowercase: true,
-    validate:{
-      validator:(value)=>{
+    validate: {
+      validator: (value) => {
         return emailRegex.test(value);
       },
-      message:"Invalid email address",
+      message: "Invalid email address",
     },
   },
   password: {
@@ -28,9 +28,15 @@ const userSchema = new mongoose.Schema({
     required: [true, "Password is required."],
   },
   roles: {
-    type: [String],
+    type: [
+      {
+        type: String,
+        lowercase: true,
+        trim: true,
+        enum: [ROLE_CUSTOMER, ROLE_SELLER, ROLE_ADMIN],
+      },
+    ],
     default: [ROLE_CUSTOMER],
-    enum:[ROLE_ADMIN,ROLE_SELLER,ROLE_CUSTOMER],
   },
   phone: {
     type: String,

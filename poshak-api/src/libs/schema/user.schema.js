@@ -39,7 +39,15 @@ const userSchema = z.object({
       z.maxLength(100),
     ),
 
-  roles: z.array(z.enum([ROLE_CUSTOMER, ROLE_SELLER,ROLE_ADMIN])).optional(),
+  roles: z
+    .array(
+      z
+        .string()
+        .trim()
+        .toLowerCase()
+        .pipe(z.enum([ROLE_CUSTOMER, ROLE_SELLER, ROLE_ADMIN])),
+    )
+    .optional(),
   phone: z.string({ error: "Phone number is required." }).trim(),
   address: addressSchema,
   isActive: z.boolean().optional(),
