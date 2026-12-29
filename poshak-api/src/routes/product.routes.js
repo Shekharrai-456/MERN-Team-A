@@ -9,9 +9,31 @@ import { ROLE_ADMIN, ROLE_SELLER } from "../constants/roles.js";
 
 const router = express.Router();
 
-router.get("/",productControllers.getProducts)
+router.get("/", productControllers.getPublicProducts);
 
-router.post("/", auth, roleBaseAccess(ROLE_SELLER), parseProductData,validate(productSchema),productControllers.createProduct);
-router.get("/:id",productControllers.getProductById);
+router.get(
+  "/",
+  auth,
+  roleBaseAccess(ROLE_ADMIN),
+  productControllers.getProducts,
+);
+
+router.post(
+  "/",
+  auth,
+  roleBaseAccess(ROLE_SELLER),
+  parseProductData,
+  validate(productSchema),
+  productControllers.createProduct,
+);
+router.get("/:id", productControllers.getProductById);
+router.put(
+  "/:id",
+  auth,
+  roleBaseAccess(ROLE_SELLER),
+  parseProductData,
+  validate(productSchema),
+  productControllers.updateProduct,
+);
 
 export default router;

@@ -1,3 +1,4 @@
+import { PENDING_SELLER_STATUS } from "../constants/sellerStatus.js";
 import User from "../models/User.js";
 import bcrypt from "bcrypt";
 
@@ -45,13 +46,16 @@ const login = async (input) => {
 
 const register = async (input) => {
   const hashedPassword = await bcrypt.hash(input.password, 10);
+  const isSeller = data.roles?.includes(ROLE_SELLER);
+
   const user = await User.create({
     name: input.name,
     email: input.email,
     password: hashedPassword,
     address: input.address,
     phone: input.phone,
-    roles:input.roles,
+    roles: input.roles,
+    ...(isSeller && { sellerStatus: PENDING_SELLER_STATUS }),
     // profileImageUrl: input.profileImageUrl,
   });
   const registeredUser = user.toObject();

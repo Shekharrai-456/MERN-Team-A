@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import { ROLE_ADMIN, ROLE_CUSTOMER, ROLE_SELLER } from "../constants/roles.js";
 import { emailRegex } from "../constants/regex.js";
+import { APPROVED_SELLER_STATUS, PENDING_SELLER_STATUS, REJECTED_SELLER_STATUS } from "../constants/sellerStatus.js";
 
 const userSchema = new mongoose.Schema({
   name: {
@@ -70,6 +71,11 @@ const userSchema = new mongoose.Schema({
   },
   profileImageUrl: {
     type: String,
+  },
+  sellerStatus: {
+    type: String,
+    enum: [APPROVED_SELLER_STATUS,PENDING_SELLER_STATUS,REJECTED_SELLER_STATUS],
+    default: undefined,
   },
 });
 
