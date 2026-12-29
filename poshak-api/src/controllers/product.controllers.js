@@ -22,9 +22,11 @@ const getProducts = async (req, res) => {
 };
 
 const createProduct = async (req, res) => {
-  const userId = req.user?._id ;
+  const userId = req.user?._id;
   if (!userId) {
-    return res.status(401).json({ message: "Authenticated user ID is missing" });
+    return res
+      .status(401)
+      .json({ message: "Authenticated user ID is missing" });
   }
 
   try {
@@ -39,4 +41,13 @@ const createProduct = async (req, res) => {
   }
 };
 
-export default { getProducts, createProduct };
+const getProductById = async (req, res) => {
+  try {
+    const id = req.params.id;
+    const product = await productServices.getProductById(id);
+    res.json(product);
+  } catch (error) {
+    res.status(error.statusCode || 400).json(error.message);
+  }
+};
+export default { getProducts, createProduct,getProductById};

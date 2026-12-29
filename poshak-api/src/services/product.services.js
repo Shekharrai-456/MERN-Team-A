@@ -27,4 +27,16 @@ const createProduct = async (data, files, userId) => {
   });
 };
 
-export default { getProducts, createProduct };
+const getProductById = async (id) => {
+  // console.log(id)
+  const product = await Product.findById(id);
+  if (!product) {
+    throw {
+      statusCode: 404,
+      message: "Product not found.",
+    };
+  }
+  return product;
+};
+
+export default { getProducts, createProduct, getProductById };
