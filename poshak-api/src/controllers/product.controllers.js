@@ -17,8 +17,7 @@ const getPublicProducts = async (req, res) => {
       })),
     );
   } catch (error) {
-        res.status(500).json({ message: error.message });
-
+    res.status(500).json({ message: error.message });
   }
 };
 
@@ -86,4 +85,23 @@ const updateProduct = async (req, res) => {
     res.status(error.statusCode || 400).json(error.message);
   }
 };
-export default { getProducts, createProduct, getProductById, updateProduct,getPublicProducts };
+
+const deleteProduct = async (req, res) => {
+  try {
+    const deletedData = await productServices.deleteProduct(
+      req.params.id,
+      req.user._id,
+    );
+    res.json(deletedData);
+  } catch (error) {
+    res.status(errorStatusCode || 400).json(error.message);
+  }
+};
+export default {
+  getProducts,
+  createProduct,
+  getProductById,
+  updateProduct,
+  getPublicProducts,
+  deleteProduct,
+};

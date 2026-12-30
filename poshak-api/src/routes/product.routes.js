@@ -35,5 +35,6 @@ router.put(
   validate(productSchema),
   productControllers.updateProduct,
 );
+router.delete("/:id",auth,roleBaseAccess(ROLE_SELLER),productControllers.deleteProduct)
 
 export default router;

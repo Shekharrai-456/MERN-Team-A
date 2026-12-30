@@ -1,3 +1,4 @@
+import { id } from "zod/v4/locales";
 import { ACTIVE } from "../constants/productStatus.js";
 import { APPROVED_SELLER_STATUS } from "../constants/sellerStatus.js";
 import Product from "../models/Product.js";
@@ -166,4 +167,29 @@ const updateProduct = async (id, data, userId, files) => {
   );
 };
 
-export default { getProducts, createProduct, getProductById, updateProduct,getPublicProducts};
+const deleteProduct = async (id, userId) => {
+  const product = await Product.findById(id);
+  if (!product) {
+    throw {
+      errorStatusCode: 403,
+      message: "Product not found",
+    };
+  }
+  if (product.createdBy.toString() != userId) {
+    throw {
+      errorStatusCode: 403,
+      message: "Access Denied",
+    };
+  }
+  await Product.findByIdAndDelete(id);
+  return { message: "Product deleted successfully" };
+};
+
+export default {
+  getProducts,
+  createProduct,
+  getProductById,
+  updateProduct,
+  getPublicProducts,
+  deleteProduct,
+};
