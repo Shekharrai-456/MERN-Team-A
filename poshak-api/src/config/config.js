@@ -10,6 +10,8 @@ const config = {
     apiKey: process.env.CLOUDINARY_API_KEY || "",
     apiSecret: process.env.CLOUDINARY_API_SECRET || "",
   },
+  appUrl: process.env.APP_URL || 3000,
+  resendApiKey: process.env.RESEND_API_KEY || "",
 };
 
 export default config;
