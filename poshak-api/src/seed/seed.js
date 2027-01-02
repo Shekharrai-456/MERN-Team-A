@@ -4,6 +4,7 @@ import bcrypt from "bcrypt";
 import User from "../models/User.js";
 import Category from "../models/Category.js";
 import { ROLE_ADMIN, ROLE_CUSTOMER, ROLE_SELLER } from "../constants/roles.js";
+import { APPROVED_SELLER_STATUS } from "../constants/sellerStatus.js";
 
 dotenv.config();
 
@@ -11,29 +12,17 @@ const password = process.env.SEED_PASSWORD || "Test@123";
 
 const accounts = [
   { name: "Admin", email: "admin@test.com", phone: "9800000001", roles: [ROLE_ADMIN] },
-  { name: "Seller", email: "seller@test.com", phone: "9800000002", roles: [ROLE_SELLER] },
+  {
+    name: "Seller",
+    email: "seller@test.com",
+    phone: "9800000002",
+    roles: [ROLE_SELLER],
+    sellerStatus: APPROVED_SELLER_STATUS,
+  },
   { name: "Customer", email: "customer@test.com", phone: "9800000003", roles: [ROLE_CUSTOMER] },
 ];
 
 const mongoUri = process.env.MONGO_URI || process.env.MONGODB_URL;
-
-if (!mongoUri) {
-  console.error("MONGO_URI is required");
-  process.exit(1);
-}
-
-await mongoose.connect(mongoUri);
-
-for (const account of accounts) {
-  const existing = await User.findOne({ email: account.email });
-  if (existing) continue;
-
-  await User.create({
-    ...account,
-    password: await bcrypt.hash(password, 10),
-    address: { city: "Kathmandu", province: "Bagmati", country: "Nepal" },
-  });
-}
 
 const categories = [
   ["Men", "men"],
@@ -42,13 +31,53 @@ const categories = [
   ["Accessories", "accessories"],
 ];
 
-for (const [name, slug] of categories) {
-  await Category.updateOne(
-    { slug },
-    { $setOnInsert: { name, slug, description: "" } },
-    { upsert: true },
-  );
-}
+const seed = async () => {
+  if (!mongoUri) {
+    throw new Error("MONGO_URI or MONGODB_URL is required.");
+  }
 
-console.log("Seed completed");
-await mongoose.disconnect();
+  await mongoose.connect(mongoUri);
+  const hashedPassword = await bcrypt.hash(password, 10);
+
+  for (const account of accounts) {
+    const { sellerStatus, ...accountFields } = account;
+    const update = {
+      $set: {
+        ...accountFields,
+        password: hashedPassword,
+        address: { city: "Kathmandu", province: "Bagmati", country: "Nepal" },
+        isActive: true,
+        ...(sellerStatus && { sellerStatus }),
+      },
+    };
+
+    if (!sellerStatus) {
+      update.$unset = { sellerStatus: 1 };
+    }
+
+    await User.updateOne({ email: account.email }, update, {
+      upsert: true,
+      runValidators: true,
+      setDefaultsOnInsert: true,
+    });
+  }
+
+  for (const [name, slug] of categories) {
+    await Category.updateOne(
+      { slug },
+      { $set: { name, slug, description: "" } },
+      { upsert: true, runValidators: true, setDefaultsOnInsert: true },
+    );
+  }
+
+  console.log("Seed completed.");
+};
+
+try {
+  await seed();
+} catch (error) {
+  console.error("Seed failed:", error);
+  process.exitCode = 1;
+} finally {
+  await mongoose.disconnect();
+}

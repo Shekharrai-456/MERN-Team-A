@@ -20,3 +20,9 @@ A multivendor online clothing marketplace for Nepal where independent sellers ca
 ## Getting Started
 1. Set up environment variables (`.env`) in `poshak-api` and `poshak-app`.
 2. Install dependencies and run the development servers in each folder.
+3. From the repository root, run `npm run seed` to create the starter accounts and categories. Set `SEED_PASSWORD` in `poshak-api/.env` to choose their password; it defaults to `Test@123`.
+
+Seeded accounts:
+- `admin@test.com`
+- `seller@test.com` (approved)
+- `customer@test.com`
